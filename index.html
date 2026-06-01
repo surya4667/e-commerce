@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NEXUS // Premium Tech & Gear Store</title>
+  <!-- Google Fonts: Inter for UI, Space Grotesk for Headings -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <!-- FontAwesome Icons for modern symbols -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <!-- Core stylesheet -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Toast Notification Container -->
+  <div id="toast-container" class="toast-container"></div>
+
+  <!-- Header Navigation -->
+  <header class="navbar">
+    <div class="nav-container">
+      <a href="#shop" class="logo">
+        <span class="logo-icon"><i class="fa-solid fa-cube"></i></span>
+        NEXUS<span class="glow-dot">.</span>
+      </a>
+
+      <nav class="nav-links">
+        <a href="#shop" class="nav-link active" id="nav-shop"><i class="fa-solid fa-store"></i> Shop</a>
+        <a href="#tracking" class="nav-link" id="nav-tracking"><i class="fa-solid fa-truck-ramp-box"></i> Track Order</a>
+        <a href="#admin" class="nav-link hidden" id="nav-admin"><i class="fa-solid fa-user-gear"></i> Admin</a>
+      </nav>
+
+      <div class="nav-actions">
+        <div id="user-profile" class="user-profile">
+          <!-- Rendered via JS -->
+          <a href="#auth" class="btn btn-primary btn-sm login-btn"><i class="fa-solid fa-right-to-bracket"></i> Sign In</a>
+        </div>
+        <button class="cart-trigger" id="cart-trigger" aria-label="Open Cart">
+          <i class="fa-solid fa-bag-shopping"></i>
+          <span class="cart-badge" id="cart-badge">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Viewport -->
+  <main class="main-content">
+
+    <!-- 1. Catalog Section -->
+    <section id="shop-section" class="content-section active">
+      <div class="hero-banner">
+        <div class="hero-content">
+          <span class="badge">Next-Gen Gear</span>
+          <h1>Upgrade Your Digital Arsenal</h1>
+          <p>Equip yourself with precision-crafted peripherals, ultra-premium accessories, and minimal cyberpunk lifestyle components.</p>
+        </div>
+        <div class="hero-glow"></div>
+      </div>
+
+      <div class="catalog-container">
+        <!-- Sidebar Filters -->
+        <aside class="filters-sidebar glass-panel">
+          <div class="filter-header">
+            <h3><i class="fa-solid fa-sliders"></i> Filters</h3>
+            <button id="reset-filters" class="btn-text">Reset All</button>
+          </div>
+
+          <div class="filter-group">
+            <label for="search-input">Search Gear</label>
+            <div class="search-box">
+              <i class="fa-solid fa-magnifying-glass"></i>
+              <input type="text" id="search-input" placeholder="Search keyboards, lamps...">
+            </div>
+          </div>
+
+          <div class="filter-group">
+            <label>Categories</label>
+            <div class="category-pills" id="category-pills">
+              <!-- Rendered via JS -->
+            </div>
+          </div>
+
+          <div class="filter-group">
+            <label>Sort By</label>
+            <select id="sort-select" class="custom-select">
+              <option value="featured">Featured</option>
+              <option value="price-low">Price: Low to High</option>
+              <option value="price-high">Price: High to Low</option>
+            </select>
+          </div>
+        </aside>
+
+        <!-- Product Grid -->
+        <div class="product-grid-container">
+          <div class="catalog-results-header">
+            <span id="results-count">Showing 0 products</span>
+          </div>
+          <div class="product-grid" id="product-grid">
+            <!-- Rendered via JS -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Product Detail Section -->
+    <section id="detail-section" class="content-section">
+      <div class="back-link">
+        <a href="#shop" class="btn-text"><i class="fa-solid fa-arrow-left"></i> Back to Catalog</a>
+      </div>
+      <div id="product-detail-view" class="product-detail-layout">
+        <!-- Rendered via JS -->
+      </div>
+    </section>
+
+    <!-- 3. Authentication Section -->
+    <section id="auth-section" class="content-section">
+      <div class="auth-wrapper">
+        <div class="auth-card glass-panel">
+          <div class="auth-tabs">
+            <button class="auth-tab active" id="tab-login" onclick="switchAuthTab('login')">Sign In</button>
+            <button class="auth-tab" id="tab-register" onclick="switchAuthTab('register')">Create Account</button>
+          </div>
+
+          <!-- Login Form -->
+          <form id="login-form" class="auth-form active">
+            <h2>Welcome Back</h2>
+            <p class="subtitle">Access your account to order and track shipments.</p>
+            
+            <div class="input-group">
+              <label for="login-email">Email Address</label>
+              <div class="input-wrapper">
+                <i class="fa-solid fa-envelope"></i>
+                <input type="email" id="login-email" required placeholder="name@domain.com">
+              </div>
+            </div>
+
+            <div class="input-group">
+              <label for="login-password">Password</label>
+              <div class="input-wrapper">
+                <i class="fa-solid fa-lock"></i>
+                <input type="password" id="login-password" required placeholder="••••••••">
+              </div>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-block">Sign In <i class="fa-solid fa-arrow-right"></i></button>
+            
+            <div class="demo-credentials">
+              <p><strong>Demo Accounts for testing role access:</strong></p>
+              <ul>
+                <li><span>Admin:</span> <code>admin@nexus.io</code> / <code>admin123</code></li>
+                <li><span>Customer:</span> <code>user@nexus.io</code> / <code>user123</code></li>
+              </ul>
+            </div>
+          </form>
+
+          <!-- Register Form -->
+          <form id="register-form" class="auth-form">
+            <h2>Create Account</h2>
+            <p class="subtitle">Join Nexus and start curating your cyber workspace.</p>
+
+            <div class="input-group">
+              <label for="reg-name">Full Name</label>
+              <div class="input-wrapper">
+                <i class="fa-solid fa-user"></i>
+                <input type="text" id="reg-name" required placeholder="Alex Mercer">
+              </div>
+            </div>
+            
+            <div class="input-group">
+              <label for="reg-email">Email Address</label>
+              <div class="input-wrapper">
+                <i class="fa-solid fa-envelope"></i>
+                <input type="email" id="reg-email" required placeholder="name@domain.com">
+              </div>
+            </div>
+
+            <div class="input-group">
+              <label for="reg-password">Password</label>
+              <div class="input-wrapper">
+                <i class="fa-solid fa-lock"></i>
+                <input type="password" id="reg-password" required placeholder="••••••••">
+              </div>
+            </div>
+
+            <div class="input-group">
+              <label for="reg-role">Account Type</label>
+              <div class="input-wrapper">
+                <i class="fa-solid fa-user-shield"></i>
+                <select id="reg-role" class="custom-select">
+                  <option value="user">Customer (Regular Access)</option>
+                  <option value="admin">Administrator (Inventory & Orders Control)</option>
+                </select>
+              </div>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-block">Register Account <i class="fa-solid fa-user-plus"></i></button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Order Tracking Section -->
+    <section id="tracking-section" class="content-section">
+      <div class="tracking-container max-width-md">
+        <div class="tracking-search glass-panel">
+          <h2><i class="fa-solid fa-truck-ramp-box"></i> Order Shipments & Tracking</h2>
+          <p class="subtitle">Input your tracking number to verify fulfillment logs in real-time.</p>
+          
+          <form id="tracking-search-form" class="tracking-search-form">
+            <input type="text" id="tracking-number-input" placeholder="Enter tracking code (e.g. NX-8492048)">
+            <button type="submit" class="btn btn-primary">Locate Shipment</button>
+          </form>
+        </div>
+
+        <!-- Rendered tracking details -->
+        <div id="tracking-result" class="tracking-result-panel hidden">
+          <!-- Rendered via JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Admin Dashboard Section -->
+    <section id="admin-section" class="content-section">
+      <div class="admin-layout">
+        <!-- Sidebar Admin Nav -->
+        <aside class="admin-sidebar glass-panel">
+          <div class="admin-sidebar-header">
+            <i class="fa-solid fa-shield-halved"></i>
+            <div>
+              <h4>Control Center</h4>
+              <span>Operations Board</span>
+            </div>
+          </div>
+          <ul class="admin-menu">
+            <li><button class="admin-menu-item active" id="btn-admin-kpis" onclick="switchAdminPanel('kpi')"><i class="fa-solid fa-chart-line"></i> Dashboard Metrics</button></li>
+            <li><button class="admin-menu-item" id="btn-admin-products" onclick="switchAdminPanel('products')"><i class="fa-solid fa-box-open"></i> Manage Catalog</button></li>
+            <li><button class="admin-menu-item" id="btn-admin-orders" onclick="switchAdminPanel('orders')"><i class="fa-solid fa-clipboard-list"></i> Order Shipments</button></li>
+          </ul>
+        </aside>
+
+        <!-- Admin Content Panels -->
+        <div class="admin-content-area">
+          
+          <!-- PANEL A: KPIs -->
+          <div id="admin-panel-kpi" class="admin-panel active">
+            <div class="admin-panel-header">
+              <h2>Operational Summary</h2>
+              <p>Real-time telemetry of sales, active shipments, and stock thresholds.</p>
+            </div>
+
+            <div class="metrics-grid">
+              <div class="metric-card glass-panel">
+                <div class="metric-icon icon-revenue"><i class="fa-solid fa-money-bill-trend-up"></i></div>
+                <div class="metric-data">
+                  <span>Gross Sales</span>
+                  <h3 id="metric-revenue">$0.00</h3>
+                </div>
+              </div>
+              <div class="metric-card glass-panel">
+                <div class="metric-icon icon-orders"><i class="fa-solid fa-bag-shopping"></i></div>
+                <div class="metric-data">
+                  <span>Total Orders</span>
+                  <h3 id="metric-orders-count">0</h3>
+                </div>
+              </div>
+              <div class="metric-card glass-panel">
+                <div class="metric-icon icon-products"><i class="fa-solid fa-boxes-stacked"></i></div>
+                <div class="metric-data">
+                  <span>Active Catalog</span>
+                  <h3 id="metric-products-count">0</h3>
+                </div>
+              </div>
+            </div>
+
+            <!-- Operational Warnings -->
+            <div class="dashboard-rows-grid">
+              <div class="glass-panel alerts-panel">
+                <h3><i class="fa-solid fa-triangle-exclamation text-warning"></i> Inventory Stock Alerts</h3>
+                <div class="alert-list" id="low-stock-list">
+                  <!-- Rendered via JS -->
+                </div>
+              </div>
+              <div class="glass-panel recent-activity-panel">
+                <h3><i class="fa-solid fa-clock-rotate-left"></i> Latest Operations</h3>
+                <div class="activity-list" id="recent-orders-list">
+                  <!-- Rendered via JS -->
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- PANEL B: Product Management -->
+          <div id="admin-panel-products" class="admin-panel">
+            <div class="admin-panel-header">
+              <h2>Inventory & Products</h2>
+              <p>Manage, edit, and introduce digital inventory gear items.</p>
+              <button class="btn btn-primary" onclick="showProductModal()"><i class="fa-solid fa-plus"></i> Add Product</button>
+            </div>
+
+            <div class="table-container glass-panel">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Product</th>
+                    <th>Category</th>
+                    <th>Price</th>
+                    <th>Stock</th>
+                    <th class="actions-col">Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="admin-products-table">
+                  <!-- Rendered via JS -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- PANEL C: Order Management -->
+          <div id="admin-panel-orders" class="admin-panel">
+            <div class="admin-panel-header">
+              <h2>Order Fulfillment System</h2>
+              <p>Track, evaluate, and upgrade courier tracking status values.</p>
+            </div>
+
+            <div class="table-container glass-panel">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Order Code</th>
+                    <th>Customer</th>
+                    <th>Date Placed</th>
+                    <th>Sum Total</th>
+                    <th>Fulfillment Status</th>
+                    <th class="actions-col">Change Status</th>
+                  </tr>
+                </thead>
+                <tbody id="admin-orders-table">
+                  <!-- Rendered via JS -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Dynamic Sliding Cart Overlay -->
+  <div class="cart-backdrop" id="cart-backdrop"></div>
+  <aside class="cart-drawer" id="cart-drawer">
+    <div class="cart-drawer-header">
+      <h2><i class="fa-solid fa-basket-shopping"></i> Shopping Cart</h2>
+      <button class="cart-close-btn" id="cart-close-btn"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+
+    <!-- Dynamic Cart Content -->
+    <div class="cart-drawer-body">
+      <div id="cart-items-container" class="cart-items-container">
+        <!-- Rendered via JS -->
+      </div>
+
+      <!-- Checkout Step Overlay inside Cart for fluid experience -->
+      <div id="checkout-form-container" class="checkout-form-container hidden">
+        <div class="checkout-header">
+          <h3><i class="fa-solid fa-credit-card"></i> Instant Checkout</h3>
+          <button class="btn-text btn-sm" onclick="toggleCheckout(false)">Back to Cart</button>
+        </div>
+        <form id="checkout-form" class="checkout-form">
+          <div class="input-group">
+            <label for="chk-name">Full Name</label>
+            <input type="text" id="chk-name" required placeholder="Alex Mercer">
+          </div>
+          <div class="input-group">
+            <label for="chk-address">Shipping Address</label>
+            <input type="text" id="chk-address" required placeholder="104 Cyberpunk Blvd, Apt 7">
+          </div>
+          <div class="input-group">
+            <label for="chk-zip">ZIP / Postal Code</label>
+            <input type="text" id="chk-zip" required placeholder="90210">
+          </div>
+          <div class="input-row">
+            <div class="input-group">
+              <label for="chk-card">Card Number</label>
+              <input type="text" id="chk-card" required placeholder="4111 2222 3333 4444" maxlength="19">
+            </div>
+          </div>
+          <button type="submit" class="btn btn-accent btn-block" id="pay-submit-btn">Authorize Payment</button>
+        </form>
+      </div>
+    </div>
+
+    <div class="cart-drawer-footer" id="cart-drawer-footer">
+      <div class="cart-summary-row">
+        <span>Subtotal</span>
+        <span id="cart-subtotal" class="subtotal-price">$0.00</span>
+      </div>
+      <p class="shipping-info"><i class="fa-solid fa-truck"></i> Free Shipping worldwide included.</p>
+      <button class="btn btn-accent btn-block" id="cart-checkout-btn">Proceed to Checkout <i class="fa-solid fa-credit-card"></i></button>
+    </div>
+  </aside>
+
+  <!-- Dynamic Product Modal (For Admin Add/Edit Actions) -->
+  <div class="modal-backdrop" id="product-modal-backdrop"></div>
+  <div class="modal glass-panel" id="product-modal">
+    <div class="modal-header">
+      <h3 id="modal-title">Introduce New Gear</h3>
+      <button class="modal-close" onclick="hideProductModal()"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+    <form id="product-form" class="modal-body">
+      <input type="hidden" id="prod-id">
+      
+      <div class="input-group">
+        <label for="prod-name">Product Label</label>
+        <input type="text" id="prod-name" required placeholder="e.g. Hexagon Ambient Lights">
+      </div>
+
+      <div class="input-row">
+        <div class="input-group">
+          <label for="prod-price">Price ($ USD)</label>
+          <input type="number" id="prod-price" required min="0.01" step="0.01" placeholder="99.99">
+        </div>
+        <div class="input-group">
+          <label for="prod-stock">Initial Stock Quantity</label>
+          <input type="number" id="prod-stock" required min="0" step="1" placeholder="25">
+        </div>
+      </div>
+
+      <div class="input-group">
+        <label for="prod-category">Catalog Category</label>
+        <select id="prod-category" class="custom-select" required>
+          <option value="Keyboards">Keyboards & Peripherals</option>
+          <option value="Audio">Premium Audio</option>
+          <option value="Lighting">Ambient Lighting</option>
+          <option value="Desk Gear">Workspace & Desk Accessories</option>
+        </select>
+      </div>
+
+      <div class="input-group">
+        <label for="prod-image">Image URL</label>
+        <input type="url" id="prod-image" required placeholder="https://images.unsplash.com/... or relative path">
+        <div class="image-preset-tip">
+          <span>Tip: You can use premium tech placeholders or online image addresses.</span>
+        </div>
+      </div>
+
+      <div class="input-group">
+        <label for="prod-desc">Product Description & Narrative</label>
+        <textarea id="prod-desc" rows="4" required placeholder="Describe core features, design aesthetics, specs..."></textarea>
+      </div>
+
+      <div class="modal-actions">
+        <button type="button" class="btn btn-secondary" onclick="hideProductModal()">Cancel</button>
+        <button type="submit" class="btn btn-primary" id="modal-submit-btn">Save Product</button>
+      </div>
+    </form>
+  </div>
+
+  <footer class="site-footer">
+    <div class="footer-container">
+      <p>&copy; 2026 NEXUS Tech Syndicate. Curating elite workspaces.</p>
+      <div class="footer-links">
+        <span>Admin: admin@nexus.io / admin123</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- App Core JavaScript Logic -->
+  <script src="app.js"></script>
+</body>
+</html>
